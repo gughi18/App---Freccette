@@ -114,7 +114,7 @@ straight out, double out %%
 ## Zona Dubbi Umani 
 
 - siamo sicuri che questo ↓ sia una buona cosa?
- ![[Media/Pasted image 20261119223444.png]]
+![Descrizione immagine](Media/Pasted%20image%2020261119223444.png)
 
 - 
 
