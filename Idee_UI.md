@@ -111,14 +111,12 @@ straight out, double out %%
 
 
 ---
-%% 
 ## Zona Dubbi Umani 
 
 - siamo sicuri che questo ↓ sia una buona cosa?
- ![[Pasted image 20261119223444.png]]
+ ![[Media/Pasted image 20261119223444.png]]
 
 - 
 
 
 
-%%
