@@ -97,9 +97,8 @@ straight out, double out %%
 2026-11-29
 
 - gestione giocatori selezionati?
-- bull vs 25 ambiguo
 - giocatori archiviati come le chat di telegram
-- importa/esporta partite da rimpicciolire e aprire a parte, non mi piace
+
 ### idee copiate
  
 

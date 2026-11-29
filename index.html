@@ -121,7 +121,11 @@ th{color:var(--mute);font-weight:500}
 .game-drawer .panel-head{display:flex;justify-content:space-between;align-items:center}
 .empty-state{max-width:520px;margin:70px auto;text-align:center;border:1px solid var(--line);border-radius:14px;padding:28px 18px;background:var(--felt2)}
 .empty-state p{color:var(--mute)}
+.history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 8px}
+.history-head h2{margin:0}
+.history-sync{min-height:36px;padding:6px 12px}
 .transfer-panel{border:1px solid var(--line);border-radius:12px;background:var(--felt2);padding:14px;margin:12px 0}
+.transfer-panel[hidden]{display:none}
 .transfer-panel h3{margin:0 0 8px;font-size:1rem}
 .transfer-panel p,.transfer-panel ol{color:var(--mute);font-size:.9rem;line-height:1.5}
 .transfer-panel ol{padding-left:22px;margin:8px 0}
@@ -828,7 +832,7 @@ function renderGame(){
   <div class="sc">${g.rem[i]-(g.cur===i?pend:0)}</div>
   <div class="sm">Leg vinti: ${g.won[i]}</div><div class="sm">Media 3 frecce: ${f1(avg(i))}</div><div class="sm">Ultimo turno: ${last}</div>${bx}${gx}</div>`};
  const inp=`<div class="seg">${[[1,"Singolo"],[2,"Doppio ( / )"],[3,"Triplo ( * )"]].map(o=>`<button class="${g.dm===o[0]?"on":""}" data-a="mult" data-v="${o[0]}">${o[1]}</button>`).join("")}</div>
-  <div class="dp">${Array.from({length:20},(_,i)=>i+1).map(n=>`<button data-a="num" data-v="${n}">${n}</button>`).join("")}<button data-a="num" data-v="25" class="${g.dm===3?"bl":""}" ${g.dm===3?"disabled":""}>Bull</button><button data-a="num" data-v="0" class="${g.dm>1?"bl":""}" ${g.dm>1?"disabled":""}>0</button><button class="undo-dart" data-a="undo" aria-label="Annulla ultima freccia" title="Annulla ultima freccia">↶</button></div>`;
+  <div class="dp">${Array.from({length:20},(_,i)=>i+1).map(n=>`<button data-a="num" data-v="${n}">${n}</button>`).join("")}<button data-a="num" data-v="25" class="${g.dm===3?"bl":""}" ${g.dm===3?"disabled":""}>${g.dm===2?"Bull":"25"}</button><button data-a="num" data-v="0" class="${g.dm>1?"bl":""}" ${g.dm>1?"disabled":""}>0</button><button class="undo-dart" data-a="undo" aria-label="Annulla ultima freccia" title="Annulla ultima freccia">↶</button></div>`;
  const chips=g.pend.map(d=>`<span class="chip">${d.l}</span>`).join("")+(g.buf?`<span class="chip buf">${g.buf}…</span>`:"");
  $("#app").innerHTML=`<div class="bar"><span>${g.cfg.start} ${g.cfg.out==="double"?"Double Out":"Straight Out"}${g.cfg.gotcha?", Gotcha":""}</span><span>Leg ${g.leg}, ${N===2?`al meglio di ${g.cfg.legs*2-1}`:`primo a ${g.cfg.legs} leg`}</span></div>
  <div class="board ${many?"many":N>=3?"mid":""} ${N<=4?"line":""}" style="--n:${N}">${g.pl.map((_,i)=>panel(i)).join("")}</div>
@@ -1295,8 +1299,8 @@ async function renderHistory(){
   syncTargetBars();
   return;
  }
- $("#app").innerHTML=`<h2>Storico</h2>
- <section class="transfer-panel"><h3>Trasferisci partite tra telefoni</h3>
+ $("#app").innerHTML=`<div class="history-head"><h2>Storico</h2><button class="history-sync" data-a="history-sync" aria-controls="transfer-panel" aria-expanded="false">Sync</button></div>
+ <section id="transfer-panel" class="transfer-panel" hidden><h3>Trasferisci partite tra telefoni</h3>
  <ol><li><b>Chi invia:</b> esporta l’archivio oppure condividi una singola partita dal suo dettaglio, poi invia il file JSON.</li>
  <li><b>Chi riceve:</b> scegli “Importa file”, apri il JSON ricevuto e controlla il riepilogo prima di confermare.</li>
  <li>L’importazione aggiunge le partite mancanti senza cancellare i dati locali; i duplicati vengono ignorati.</li></ol>
@@ -1424,6 +1428,10 @@ document.addEventListener("click",e=>{
    (async()=>{try{const envelope=await createTransfer("archive");await shareTransfer(envelope,"archivio")}catch(error){showAppError(error)}})();
    break;
   case "import-archive":{const input=$("#transfer-file");if(input)input.click();break}
+  case "history-sync":{
+   const panel=$("#transfer-panel");
+   if(panel){panel.hidden=!panel.hidden;b.setAttribute("aria-expanded",String(!panel.hidden))}
+   break}
   case "history-back":HISTORY_DETAIL=null;render();break;
   case "delete-match":{
    const id=v;
