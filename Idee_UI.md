@@ -94,23 +94,19 @@ straight out, double out %%
 
 %%
 
-(inserisci data)
-1. esempio modifica proposta
-2. 
+2026-11-29
+
+- gestione giocatori selezionati?
+- bull vs 25 ambiguo
+- giocatori archiviati come le chat di telegram
+- importa/esporta partite da rimpicciolire e aprire a parte, non mi piace
+### idee copiate
+ 
 
 %% per le prossime versioni
 1. statistiche avanzate 
 2. impostare l'architettura per un server statistiche unico per tenerci aggiornati su più piattaforme
 3. rendere a schermo intero e bloccata in verticale per l'uso da smartphone
-4.  Quando l'app è stabile e vuoi usarla ovunque senza accendere il PC:
-
-	1. Crea un repository pubblico su **GitHub**, carica `index.html` e attiva **Settings > Pages > Branch: main**.
-    
-	2. Ottieni un link HTTPS permanente (`[https://tuoutente.github.io/freccette-301/](https://tuoutente.github.io/freccette-301/)`): da Chrome su Android potrai cliccare sui tre puntini > **Aggiungi a schermata Home** per averla come app a schermo intero senza barra degli indirizzi.
-
-
-
-
 
 
 
