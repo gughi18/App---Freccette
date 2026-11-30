@@ -104,6 +104,8 @@ straight out, double out %%
 
 %% per le prossime versioni
 1. statistiche avanzate 
+	- numero turni per chiusura (solo vincitore?)
+	- andamenti storici
 2. impostare l'architettura per un server statistiche unico per tenerci aggiornati su più piattaforme
 3. rendere a schermo intero e bloccata in verticale per l'uso da smartphone
 

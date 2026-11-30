@@ -475,6 +475,16 @@ function festive(m){
   noise(c,o,t0+(m===3?.18:.1),.14,"highpass",6000,.12);
  }catch(e){}
 }
+function threeZerosBell(){
+ "use strict";
+ if(!AUDIO)return;
+ try{
+  const c=actx(),t0=c.currentTime+.01,o=c.createGain();
+  o.gain.value=.42;o.connect(c.destination);
+  bell(c,o,t0,246,1.4,.42);
+  noise(c,o,t0,.07,"lowpass",900,.06);
+ }catch(e){}
+}
  /* Zero: due toni morbidi e discendenti, più tenui di un bust. */
  function zeroTone(){
   if(!AUDIO)return;
@@ -579,44 +589,46 @@ const LASTD=[20,16,8,18,12,10,14,6,4,2,1,19,17,15,13,11,9,7,5,3].map(n=>({v:2*n,
 const LASTS=DARTS.slice().sort((a,b)=>a.m-b.m||b.v-a.v);
 function checkout(r,n,dbl){
  if(r<1||(dbl&&r<2))return null;
- const last=dbl?LASTD:LASTS;
- const candidates=[];
- const go=(rem,k,path)=>{
+ const last=dbl?LASTD:LASTS,found=[];
+ const doubleOrder=["D20","D16","D18","D10","D8","D12","D4","D6","Bull","D14","D5"];
+ const cleanSingles=[20,19,18,16,15,14,12,10,8,4];
+ const favLeaves=[40,32,36,20,16,24];
+ const bullForced=[50,170,167,164,161].includes(r);
+ const setupCost=(d,left)=>{
+  let cost;
+  if(d.l==="Bull"||d.l==="25")cost=90;
+  else if(d.m===3){const i=["T20","T19","T18","T17"].indexOf(d.l);cost=i<0?24: i;}
+  else if(d.m===1){const i=cleanSingles.indexOf(d.v);cost=i<0?30+(d.v<10?25:0):6+i;}
+  else cost=22+(d.v%4?4:0);
+  if(favLeaves.includes(left))cost-=3;
+  return cost;
+ };
+ const finishCost=d=>{
+  if(!dbl)return d.m===1?0:d.m===2?20:35;
+  const i=doubleOrder.indexOf(d.l);
+  return i<0?40+(d.v%4?8:0):i*2;
+ };
+ const go=(rem,k,path,quality)=>{
   if(k===1){
-   const d=last.find(x=>x.v===rem);
-   if(d)candidates.push(path.concat(d));
+   for(const d of last)if(d.v===rem)found.push({path:path.concat(d),quality:quality+finishCost(d)});
    return;
   }
   for(const d of DARTS){
    if(d.v>=rem)continue;
    const left=rem-d.v;if(dbl&&left<2)continue;
-   go(left,k-1,path.concat(d));
+   go(left,k-1,path.concat(d),quality+setupCost(d,left));
   }
  };
- for(let k=1;k<=n;k++)go(r,k,[]);
- if(!candidates.length)return null;
- let pool=candidates.slice();
- if(dbl){
-  const preferred=pool.filter(path=>{
-   if(path.length===1)return path[0].v>=10;
-   return path.slice(0,-1).every(d=>d.v>=10);
-  });
-  pool=preferred.length?preferred:pool;
+ for(let k=1;k<=n;k++){
+  found.length=0;go(r,k,[],0);
+  if(!found.length)continue;
+  let pool=found;
+  if(dbl&&!bullForced&&pool.some(x=>x.path[x.path.length-1].l!=="Bull"))
+   pool=pool.filter(x=>x.path[x.path.length-1].l!=="Bull");
+  pool.sort((a,b)=>a.quality-b.quality);
+  return pool[0].path;
  }
- if(!dbl){
-  const preferred=pool.filter(path=>{
-   if(path.length===1)return true;
-   return path.slice(0,-1).every(d=>d.v>=10);
-  });
-  pool=preferred.length?preferred:pool;
- }
- pool.sort((a,b)=>{
-  const lowA=a.filter((d,i)=>i<a.length-(dbl?1:0)&&d.v<10).length;
-  const lowB=b.filter((d,i)=>i<b.length-(dbl?1:0)&&d.v<10).length;
-  if(lowA!==lowB)return lowA-lowB;
-  return a.length-b.length;
- });
- return pool[0]||null;
+ return null;
 }
 function coLine(){
  const g=G,dbl=g.cfg.out==="double",r=g.rem[g.cur]-g.pend.reduce((a,d)=>a+d.v,0),n=3-g.pend.length;
@@ -717,7 +729,7 @@ function commit(v){
  g.rem=g.rem.slice();g.rem[p]=t.after;g.turns.push(t);g.pend=[];g.dm=1;g.buf="";clearTimeout(g.bt);
  g.finalRem=g.finalRem||{};
  g.finalRem[g.pl[p].name]=t.after;
- if(t.bust){g.bu[p]=true;buzz()}else if(!checkout)speak(t.total);
+ if(t.bust){g.bu[p]=true;buzz()}else if(!checkout){if(t.n===3&&t.total===0)threeZerosBell();else speak(t.total)}
  if(checkout){g.bu.fill(false);g.gt.fill(false);return endLeg(p)}
  if(g.cfg.gotcha&&!t.bust&&t.after!==g.cfg.start){
   for(let j=0;j<N;j++)if(j!==p&&g.rem[j]===t.after){g.rem[j]=g.cfg.start;g.finalRem[g.pl[j].name]=g.cfg.start;g.gt[j]=true;t.gotcha=true}
