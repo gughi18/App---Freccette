@@ -62,11 +62,16 @@ input[type=text]{width:100%;padding:11px 12px;background:var(--felt2);border:1px
 .pl .sc{font-size:clamp(3rem,15vw,5.2rem);line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
 .pl.active .sc{color:var(--brass)}
 .pl .sm{color:var(--mute);font-size:.85rem;line-height:1.5}
-.board.mid .sc{font-size:clamp(2.4rem,11vw,4rem)}
-.board.many .pl{padding:8px}.board.many .pl.active{padding:7px}
-.board.many .sc{font-size:clamp(1.9rem,8.5vw,3.2rem)}
-.board.many .sm{font-size:.74rem;line-height:1.4}
-.board.many .nm{font-size:.9rem}
+.board.mid .pl{padding:8px}.board.mid .pl.active{padding:7px}
+.board.mid .pn{gap:6px}.board.mid .pn .av{width:26px;height:26px;font-size:.72rem}
+.board.mid .nm{font-size:.85rem}
+.board.mid .sc{font-size:clamp(1.85rem,9.5vw,3.1rem)}
+.board.mid .sm{font-size:.75rem;line-height:1.35}
+.board.many .pl{padding:6px}.board.many .pl.active{padding:5px}
+.board.many .pn{gap:4px}.board.many .pn .av{width:24px;height:24px;font-size:.68rem}
+.board.many .nm{font-size:.78rem}
+.board.many .sc{font-size:clamp(1.55rem,7.8vw,2.55rem)}
+.board.many .sm{font-size:.68rem;line-height:1.25}
 @media(min-width:600px){.board.many{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:900px){
  main.wide{max-width:1400px}
